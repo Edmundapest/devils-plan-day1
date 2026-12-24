@@ -96,6 +96,27 @@ export function useHostRoom<S, V, A>(cfg: OnlineConfig<S, V, A>, name: string): 
     if (!s) return;
     if (import.meta.env.DEV) (window as unknown as { __dpHostState?: S }).__dpHostState = s;
     const c = cfgRef.current;
+    // Guests who are no longer seated in the state (kicked, or dropped by "deal again") lose their seat.
+    const seated = (s as unknown as { players?: Array<{ id: string }> }).players;
+    if (Array.isArray(seated)) {
+      for (const [otherId, otherConn] of Array.from(connsRef.current.entries())) {
+        if (seated.some((p) => p.id === otherId)) continue;
+        connsRef.current.delete(otherId);
+        setConnections(connsRef.current.size);
+        try {
+          otherConn.send({ t: 'denied', reason: 'You were removed from the table.' });
+          window.setTimeout(() => {
+            try {
+              otherConn.close();
+            } catch {
+              /* ignore */
+            }
+          }, 600);
+        } catch {
+          /* ignore */
+        }
+      }
+    }
     for (const [cid, conn] of connsRef.current) {
       if (conn.open) {
         try {
@@ -181,21 +202,6 @@ export function useHostRoom<S, V, A>(cfg: OnlineConfig<S, V, A>, name: string): 
             if (!cid || connsRef.current.get(cid) !== conn) return;
             const next = cc.act(stateRef.current as S, cid, raw.action, Date.now());
             if (next !== stateRef.current) {
-              // A guest removed from the table (kicked) is disconnected so they don't linger as a spectator.
-              const players = (next as unknown as { players?: Array<{ id: string }> }).players;
-              if (Array.isArray(players)) {
-                for (const [otherId, otherConn] of Array.from(connsRef.current.entries())) {
-                  if (players.some((p) => p.id === otherId)) continue;
-                  connsRef.current.delete(otherId);
-                  try {
-                    otherConn.send({ t: 'denied', reason: 'You were removed from the table.' });
-                    otherConn.close();
-                  } catch {
-                    /* ignore */
-                  }
-                }
-                setConnections(connsRef.current.size);
-              }
               stateRef.current = next;
               broadcast();
             }
@@ -351,7 +357,7 @@ export function useJoinRoom<S, V, A>(cfg: OnlineConfig<S, V, A>, code: string, n
 
     const scheduleRetry = () => {
       if (stopped) return;
-      if (attempts >= 25) {
+      if (attempts >= 16) {
         setStatus('error');
         setError('The table went quiet. Check your connection, then retry.');
         cleanupPeer();
@@ -423,9 +429,10 @@ export function useJoinRoom<S, V, A>(cfg: OnlineConfig<S, V, A>, code: string, n
           setError(null);
           setView(raw.view);
         } else if (raw.t === 'denied') {
+          stopped = true;
+          setView(null);
           setStatus('error');
           setError(String(raw.reason || 'The host did not let that seat in.'));
-          stopped = true;
           cleanupPeer();
         }
       });
