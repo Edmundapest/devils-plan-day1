@@ -1,0 +1,353 @@
+/* ------------------------------------------------------------------ */
+/* Two-player duels                                                    */
+/* ------------------------------------------------------------------ */
+
+.duel-body {
+  padding-bottom: 34px;
+}
+
+.duel-bar {
+  padding: 12px 14px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--felt-line);
+  background: rgba(7, 26, 22, 0.5);
+}
+
+.duel-bar.live {
+  border-color: rgba(243, 231, 206, 0.3);
+}
+
+.duel-bar.won {
+  border-color: var(--cure);
+  background: rgba(63, 148, 136, 0.15);
+}
+
+.duel-bar.lost {
+  border-color: rgba(255, 138, 99, 0.55);
+  background: rgba(234, 90, 54, 0.12);
+}
+
+.duel-headline {
+  font-size: clamp(22px, 6vw, 28px);
+  line-height: 1.08;
+  color: var(--bone);
+}
+
+.duel-hint {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: rgba(243, 231, 206, 0.76);
+}
+
+.duel-card {
+  padding: 10px 10px 12px;
+}
+
+.duel-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.duel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 3px;
+  border-radius: 999px;
+  background: rgba(21, 32, 27, 0.07);
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.duel-chip i {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(21, 32, 27, 0.55);
+  display: inline-block;
+}
+
+.duel-result {
+  padding: 18px 16px 16px;
+}
+
+.duel-result-title {
+  font-size: clamp(26px, 7vw, 34px);
+  line-height: 1.05;
+  margin-top: 10px;
+  color: var(--ink);
+}
+
+/* ------------------------------ Nine Men's Morris ------------------------------ */
+
+.nmm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 420px;
+  margin: 0 auto;
+  touch-action: manipulation;
+}
+
+.nmm-pt {
+  cursor: pointer;
+}
+
+.nmm-pulse {
+  animation: nmm-pulse 1.3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes nmm-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------ Wall Go ------------------------------ */
+
+.wg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wg-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  padding: 4px;
+  background: #092019;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+  touch-action: manipulation;
+}
+
+.wg-cell {
+  position: relative;
+  border: 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 0;
+  background: rgba(243, 231, 206, 0.07);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: default;
+}
+
+.wg-cell.canplace {
+  background: rgba(243, 231, 206, 0.13);
+  box-shadow: inset 0 0 0 1.5px rgba(226, 176, 74, 0.5);
+  cursor: pointer;
+}
+
+.wg-cell.taken {
+  cursor: pointer;
+}
+
+.wg-piece {
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  display: block;
+  box-shadow: inset 0 0 0 2px rgba(21, 32, 27, 0.7), 0 2px 3px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.wg-cell.sel {
+  box-shadow: inset 0 0 0 2.5px var(--brass);
+}
+
+.wg-cell.dest {
+  background: rgba(226, 176, 74, 0.28);
+  box-shadow: inset 0 0 0 2px var(--brass);
+  cursor: pointer;
+}
+
+.wg-cell.movedto {
+  background: rgba(63, 148, 136, 0.3);
+  box-shadow: inset 0 0 0 2.5px var(--cure);
+}
+
+.wg-walls {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  pointer-events: none;
+}
+
+.wg-wallbar {
+  padding: 13px 14px 14px;
+}
+
+.wg-walltitle {
+  font-size: 18px !important;
+  line-height: 1.2;
+}
+
+.wg-wallsides {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.wg-wallsides .btn {
+  min-height: 50px;
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+/* ------------------------------ Bagh Chal ------------------------------ */
+
+.bc-boards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bc-card {
+  padding: 10px 10px 12px;
+  transition: box-shadow 0.2s ease;
+}
+
+.bc-card.active {
+  box-shadow: inset 0 0 0 2.5px var(--brass-2), var(--shadow-paper);
+}
+
+.bc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.bc-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+.bc-title b {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.bc-stats {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.bc-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  touch-action: manipulation;
+}
+
+.bc-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bc-pt {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  z-index: 1;
+}
+
+.bc-pt.pickable {
+  cursor: pointer;
+}
+
+.bc-tiger {
+  width: 56%;
+  height: 56%;
+  border-radius: 50%;
+  background: var(--vermilion);
+  border: 2.5px solid #7a2410;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.38), inset 0 0 0 3px rgba(243, 231, 206, 0.38);
+  display: block;
+  pointer-events: none;
+}
+
+.bc-goat {
+  width: 48%;
+  height: 48%;
+  border-radius: 50%;
+  background: var(--bone);
+  border: 2.5px solid rgba(21, 32, 27, 0.72);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.38), inset 0 0 0 2px rgba(21, 32, 27, 0.12);
+  display: block;
+  pointer-events: none;
+}
+
+.bc-pt.movable .bc-tiger,
+.bc-pt.movable .bc-goat {
+  box-shadow: 0 0 0 2.5px var(--brass), 0 2px 3px rgba(0, 0, 0, 0.38);
+}
+
+.bc-pt.sel .bc-tiger,
+.bc-pt.sel .bc-goat {
+  box-shadow: 0 0 0 3px var(--brass), 0 0 0 5.5px rgba(0, 0, 0, 0.45);
+}
+
+.bc-destring {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  border: 3px dashed var(--brass-2);
+  pointer-events: none;
+}
+
+.bc-pt.sel .bc-destring {
+  display: none;
+}
+
+@media (min-width: 780px) {
+  .bc-boards {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .bc-card {
+    flex: 1 1 0;
+  }
+}

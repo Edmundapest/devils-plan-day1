@@ -5,6 +5,9 @@ import './styles/home.css';
 import './styles/game.css';
 import './styles/virus.css';
 import './styles/puzzle.css';
+import './styles/pages.css';
+import './styles/solo.css';
+import './styles/duel.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 

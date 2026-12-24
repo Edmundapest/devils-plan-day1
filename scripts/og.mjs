@@ -23,16 +23,16 @@ await page.evaluate(({ tokens, thread }) => {
       <div style="width:64px;height:64px;border-radius:50%;background:#EA5A36;color:#1C0E07;display:grid;place-items:center;font-family:'Fraunces Variable',serif;font-weight:800;font-size:38px;border:3px solid rgba(0,0,0,.35);box-shadow:inset 0 0 0 3px rgba(243,231,206,.32);transform:rotate(-4deg)">1</div>
       <div style="line-height:1.12">
         <div style="font-family:'Fraunces Variable',serif;font-weight:700;font-size:34px;letter-spacing:-.01em">The Devil’s Plan</div>
-        <div style="font-size:20px;font-weight:650;color:rgba(243,231,206,.68)">Day One &middot; the dealer’s table</div>
+        <div style="font-size:20px;font-weight:650;color:rgba(243,231,206,.68)">Every season &middot; the dealer’s table</div>
       </div>
     </div>
     <div style="position:absolute;left:70px;top:186px;width:640px;">
-      <div style="font-family:'Fraunces Variable',serif;font-weight:700;font-variation-settings:'opsz' 144,'SOFT' 42,'WONK' 1;font-size:122px;line-height:.9;letter-spacing:-.025em">The table<br/>is set.</div>
-      <p style="margin:30px 0 0;font-size:27px;line-height:1.38;color:rgba(243,231,206,.84);max-width:600px;font-weight:500">Both games from Day 1: the Virus Game and the Cooperative Puzzle. Play with friends on one phone, or open a room and deal them in from theirs.</p>
+      <div style="font-family:'Fraunces Variable',serif;font-weight:700;font-variation-settings:'opsz' 144,'SOFT' 42,'WONK' 1;font-size:122px;line-height:.9;letter-spacing:-.025em">Every day.<br/>Every season.</div>
+      <p style="margin:30px 0 0;font-size:27px;line-height:1.38;color:rgba(243,231,206,.84);max-width:600px;font-weight:500">Every day of every season of The Devil&#8217;s Plan on its own page. 16 games playable right here: with friends online, or on one device.</p>
       <div style="display:flex;gap:12px;margin-top:30px;font-weight:800;font-size:20px;">
-        <span style="border:2px solid rgba(243,231,206,.4);border-radius:999px;padding:10px 20px;">8&ndash;12 players</span>
-        <span style="border:2px solid rgba(243,231,206,.4);border-radius:999px;padding:10px 20px;">1&ndash;10 players</span>
-        <span style="border:2px solid #E2B04A;color:#E2B04A;border-radius:999px;padding:10px 20px;">No install</span>
+        <span style="border:2px solid rgba(243,231,206,.4);border-radius:999px;padding:10px 20px;">All 3 seasons</span>
+        <span style="border:2px solid rgba(243,231,206,.4);border-radius:999px;padding:10px 20px;">21 day pages</span>
+        <span style="border:2px solid #E2B04A;color:#E2B04A;border-radius:999px;padding:10px 20px;">16 playable</span>
       </div>
     </div>
     <svg viewBox="0 0 1200 630" width="1200" height="630" style="position:absolute;inset:0">

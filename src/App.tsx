@@ -1,65 +1,65 @@
-import { useState } from 'react';
-import { Home, type PlayMode } from './home/Home';
+import { useEffect, useState } from 'react';
+import { Home } from './pages/Home';
+import { SeasonPage } from './pages/SeasonPage';
+import { DayPage } from './pages/DayPage';
+import { GamePage } from './pages/GamePage';
+import { AboutPage } from './pages/AboutPage';
 import { Rulebook, type RuleTab } from './components/Rulebook';
 import { ToastHost } from './components/ui';
-import { VirusShell, type VirusIntent } from './virus/VirusShell';
-import { PuzzleShell, type PuzzleIntent } from './puzzle/PuzzleShell';
+import { parseHash, primeGameIntent, type Route } from './lib/nav';
 import { clearRoomFromUrl, entryFromUrl } from './lib/util';
+import { gameByPlayable } from './catalog';
 
-type Route = { name: 'home' } | { name: 'virus' } | { name: 'puzzle' };
+function initialRoute(): Route {
+  const entry = entryFromUrl();
+  if (entry?.game) {
+    const meta = gameByPlayable(entry.game);
+    if (meta) {
+      primeGameIntent(meta.id, 'join', entry.code);
+      return { name: 'game', season: meta.season, day: meta.day, gameId: meta.id };
+    }
+  }
+  return parseHash(window.location.hash);
+}
 
 export function App() {
-  const [entry] = useState(() => entryFromUrl());
-  const [route, setRoute] = useState<Route>(() => {
-    if (entry?.game === 'virus') return { name: 'virus' };
-    if (entry?.game === 'puzzle') return { name: 'puzzle' };
-    return { name: 'home' };
-  });
-  const [intent, setIntent] = useState<VirusIntent | PuzzleIntent>(() => (entry?.game ? 'join' : null));
+  const [route, setRoute] = useState<Route>(() => initialRoute());
   const [ruleOpen, setRuleOpen] = useState(false);
   const [ruleTab, setRuleTab] = useState<RuleTab>('virus');
-  const [shellKey, setShellKey] = useState(0);
 
-  const openRulebook = (tab?: RuleTab) => {
-    setRuleTab(tab || (route.name === 'puzzle' ? 'puzzle' : 'virus'));
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(parseHash(window.location.hash));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    if (route.name !== 'game') clearRoomFromUrl();
+  }, [route.name]);
+
+  const openLegacyRules = (tab: 'virus' | 'puzzle' | 'day1') => {
+    setRuleTab(tab);
     setRuleOpen(true);
-  };
-
-  const goHome = () => {
-    setRoute({ name: 'home' });
-    setIntent(null);
-    setShellKey((k) => k + 1);
-    clearRoomFromUrl();
-    window.scrollTo(0, 0);
-  };
-
-  const play = (game: 'virus' | 'puzzle', mode: PlayMode) => {
-    // Hosting starts from the game's setup slip so the host can set a name first.
-    setIntent(mode === 'host' ? null : (mode as VirusIntent));
-    setRoute(game === 'virus' ? { name: 'virus' } : { name: 'puzzle' });
-    setShellKey((k) => k + 1);
-    window.scrollTo(0, 0);
   };
 
   return (
     <div className="app">
-      {route.name === 'home' && <Home onPlay={play} onRulebook={openRulebook} />}
-      {route.name === 'virus' && (
-        <VirusShell
-          key={'v' + shellKey}
-          intent={intent as VirusIntent}
-          initialCode={entry?.game === 'virus' ? entry.code : null}
-          onHome={goHome}
-          onRulebook={() => openRulebook('virus')}
-        />
+      {route.name === 'home' && <Home />}
+      {route.name === 'about' && <AboutPage />}
+      {route.name === 'season' && <SeasonPage key={route.season} season={route.season} />}
+      {route.name === 'day' && (
+        <DayPage key={`${route.season}-${route.day}`} season={route.season} day={route.day} onOpenFullRules={openLegacyRules} />
       )}
-      {route.name === 'puzzle' && (
-        <PuzzleShell
-          key={'p' + shellKey}
-          intent={intent as PuzzleIntent}
-          initialCode={entry?.game === 'puzzle' ? entry.code : null}
-          onHome={goHome}
-          onRulebook={() => openRulebook('puzzle')}
+      {route.name === 'game' && (
+        <GamePage
+          key={`${route.season}-${route.day}-${route.gameId}`}
+          season={route.season}
+          day={route.day}
+          gameId={route.gameId}
+          onOpenLegacyRules={openLegacyRules}
         />
       )}
       <Rulebook open={ruleOpen} tab={ruleTab} onTab={setRuleTab} onClose={() => setRuleOpen(false)} />

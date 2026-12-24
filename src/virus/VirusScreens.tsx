@@ -102,7 +102,7 @@ export function VirusMenu({
   };
   return (
     <div className="screen felt-bg">
-      <GameTopBar title="The Virus Game" sub="Main match · Day One" onBack={onBack} onRules={onRulebook} />
+      <GameTopBar title="The Virus Game" sub="Season 1 · Day 1 · Main match" onBack={onBack} onRules={onRulebook} />
       <div className="wrap screen-body">
         <section className="paper setup-slip">
           <span className="stamp stamp-v">Main match</span>

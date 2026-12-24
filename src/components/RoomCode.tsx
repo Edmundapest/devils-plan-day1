@@ -10,7 +10,7 @@ export function RoomCode({
   compact,
 }: {
   code: string;
-  game: 'virus' | 'puzzle';
+  game: string;
   label?: string;
   compact?: boolean;
 }) {

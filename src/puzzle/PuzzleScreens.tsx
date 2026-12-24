@@ -52,7 +52,7 @@ export function PuzzleMenu({
   };
   return (
     <div className="screen felt-bg">
-      <GameTopBar title="The Cooperative Puzzle" sub="Prize match · Day One" onBack={onBack} onRules={onRulebook} />
+      <GameTopBar title="The Cooperative Puzzle" sub="Season 1 · Day 1 · Prize match" onBack={onBack} onRules={onRulebook} />
       <div className="wrap screen-body">
         <section className="paper setup-slip">
           <span className="stamp stamp-b">Prize match</span>

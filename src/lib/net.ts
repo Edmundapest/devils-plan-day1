@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Peer, { type DataConnection } from 'peerjs';
 import { cleanChat, cleanName, getClientId } from './util';
 
-export type GameKey = 'virus' | 'puzzle';
+export type GameKey = string;
 
 export interface ClientInfo {
   clientId: string;

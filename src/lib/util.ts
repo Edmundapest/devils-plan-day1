@@ -1,3 +1,5 @@
+import { gameByPlayable, gamePath } from '../catalog';
+
 export function uid(prefix = ''): string {
   return prefix + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
 }
@@ -95,18 +97,19 @@ export function saveJson(key: string, value: unknown): void {
 
 export function roomUrl(code: string, game?: string): string {
   const u = new URL(window.location.href);
-  u.hash = '';
   u.search = `?room=${encodeURIComponent(code)}${game ? `&game=${encodeURIComponent(game)}` : ''}`;
+  const meta = game ? gameByPlayable(game) : undefined;
+  u.hash = meta ? `#${gamePath(meta)}` : '';
   return u.toString();
 }
 
-export function entryFromUrl(): { code: string; game: 'virus' | 'puzzle' | null } | null {
+export function entryFromUrl(): { code: string; game: string | null } | null {
   try {
     const p = new URLSearchParams(window.location.search);
     const c = (p.get('room') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
     if (c.length !== 4) return null;
     const g = p.get('game');
-    return { code: c, game: g === 'virus' || g === 'puzzle' ? g : null };
+    return { code: c, game: g && /^[a-z-]+$/.test(g) ? g : null };
   } catch {
     return null;
   }

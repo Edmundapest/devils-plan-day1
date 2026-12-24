@@ -1,7 +1,7 @@
 {
-  "name": "The Devil's Plan · Day One",
-  "short_name": "Day One",
-  "description": "The Virus Game and the Cooperative Puzzle from Day 1 of The Devil's Plan. Play online or on one phone.",
+  "name": "The Devil's Plan · The Dealer's Table",
+  "short_name": "Dealer’s Table",
+  "description": "Every day of every season of The Devil's Plan on its own page, with playable versions of its games.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
