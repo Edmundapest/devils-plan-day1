@@ -135,6 +135,7 @@
 .report-old .linkish {
   font-size: 14px;
   color: var(--ink-2);
+  padding: 6px 0;
 }
 
 .report-old ul {

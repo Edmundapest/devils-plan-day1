@@ -82,7 +82,7 @@
 .table-scene {
   width: 100%;
   height: auto;
-  max-width: 540px;
+  max-width: 342px;
   margin: 0 auto;
   overflow: visible;
 }
@@ -120,16 +120,16 @@
 }
 
 .hero-copy h1 {
-  font-size: clamp(46px, 13.2vw, 84px);
+  font-size: clamp(44px, 12.4vw, 84px);
   color: var(--bone);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   text-wrap: balance;
 }
 
 .hero-copy p {
   color: rgba(243, 231, 206, 0.8);
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: 16.5px;
+  line-height: 1.48;
   max-width: 46ch;
 }
 
@@ -298,6 +298,9 @@
 }
 
 @media (min-width: 880px) {
+  .table-scene {
+    max-width: 540px;
+  }
   .hero {
     flex-direction: row;
     align-items: center;

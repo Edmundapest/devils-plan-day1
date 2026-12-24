@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   actVirus,
   createVirusState,
+  joinVirus,
+  leaveVirus,
   fanaticPay,
   makeVirusView,
   researcherPay,
@@ -363,5 +365,66 @@ describe('bullets, wins and pieces', () => {
     s = pending(s, 'p1', 'virus', 'p4');
     const s2 = resolveRound(s, s.roundEndsAt, false);
     expect(s2.round).toBe(2);
+  });
+});
+
+describe('lobby and room hygiene', () => {
+  it('fills up to 12, denies extra guests, and de-duplicates names', () => {
+    let s = createVirusState('ROOM', { clientId: 'h', name: 'Host' }, NOW);
+    const first = joinVirus(s, { clientId: 'g1', name: 'Mina' }, NOW);
+    expect(first.admit).toBe(true);
+    const dup = joinVirus(first.state, { clientId: 'g2', name: 'mina' }, NOW);
+    expect(dup.admit).toBe(true);
+    expect(dup.state.players[2].name).toBe('mina 2');
+    s = dup.state;
+    for (let i = 3; i <= 11; i++) {
+      const r = joinVirus(s, { clientId: 'g' + i, name: 'P' + i }, NOW);
+      expect(r.admit).toBe(true);
+      s = r.state;
+    }
+    expect(s.players.length).toBe(12);
+    const extra = joinVirus(s, { clientId: 'g99', name: 'Late' }, NOW);
+    expect(extra.admit).toBe(false);
+    expect(extra.reason).toMatch(/full/i);
+  });
+
+  it('turns away newcomers once the deal has happened, but lets seated players reconnect', () => {
+    let s = createVirusState('ROOM', { clientId: 'h', name: 'Host' }, NOW);
+    for (let i = 2; i <= 8; i++) s = joinVirus(s, { clientId: 'g' + i, name: 'P' + i }, NOW).state;
+    // host renames the room in lobby via the engine, then starts
+    s = actVirus(s, 'h', { type: 'rename', name: 'Host' }, NOW + 1);
+    s = actVirus(s, 'h', { type: 'start' }, NOW + 2);
+    expect(s.phase).toBe('reveal');
+    const late = joinVirus(s, { clientId: 'x', name: 'Late' }, NOW + 3);
+    expect(late.admit).toBe(false);
+    s = leaveVirus(s, 'g3', NOW + 4);
+    expect(s.players.find((p) => p.id === 'g3')!.connected).toBe(false);
+    const back = joinVirus(s, { clientId: 'g3', name: 'P3' }, NOW + 5);
+    expect(back.admit).toBe(true);
+    expect(back.state.players.length).toBe(8);
+    expect(back.state.players.find((p) => p.id === 'g3')!.connected).toBe(true);
+  });
+
+  it('kicks seats in the lobby only, and only by the host', () => {
+    let s = createVirusState('ROOM', { clientId: 'h', name: 'Host' }, NOW);
+    s = joinVirus(s, { clientId: 'g1', name: 'Mina' }, NOW).state;
+    expect(actVirus(s, 'g1', { type: 'kick', id: 'h' }, NOW)).toBe(s);
+    expect(actVirus(s, 'h', { type: 'kick', id: 'h' }, NOW)).toBe(s);
+    const kicked = actVirus(s, 'h', { type: 'kick', id: 'g1' }, NOW);
+    expect(kicked.players.length).toBe(1);
+  });
+
+  it('deals again with the same seated players and drops the ones who left', () => {
+    let s = table9();
+    s.hostId = 'p0';
+    s.phase = 'ended';
+    s.ended = { winner: 'aborted', reason: 'test', cureComplete: false, rows: [] };
+    s = leaveVirus(s, 'p4', NOW);
+    const again = actVirus(s, 'p0', { type: 'again' }, NOW + 10);
+    expect(again.phase).toBe('lobby');
+    expect(again.players.length).toBe(8);
+    expect(again.players.some((p) => p.id === 'p4')).toBe(false);
+    expect(again.players.every((p) => p.alive && p.role === null)).toBe(true);
+    expect(actVirus(again, 'p1', { type: 'again' }, NOW + 11)).toBe(again);
   });
 });

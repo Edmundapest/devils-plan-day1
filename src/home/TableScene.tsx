@@ -126,27 +126,22 @@ export function TableScene() {
         <circle cx={x0 + 1 * cell + 5} cy={y0 + 2 * cell + 5} r="1.9" fill="#15201B" opacity=".8" />
       </g>
 
-      {/* loose tiles waiting on the felt */}
-      <g transform="translate(62 214) rotate(-16)" opacity="0.96">
-        <rect x="0" y="0" width="19" height="19" rx="2.6" fill="#8BAA4A" stroke="rgba(0,0,0,.3)" strokeWidth="1.1" />
-        <rect x="19" y="0" width="19" height="19" rx="2.6" fill="#8BAA4A" stroke="rgba(0,0,0,.3)" strokeWidth="1.1" />
-      </g>
-      <g transform="translate(268 186) rotate(13)" opacity="0.96">
-        <rect x="0" y="0" width="18" height="18" rx="2.6" fill="#B58BC9" stroke="rgba(0,0,0,.3)" strokeWidth="1.1" />
-        <rect x="0" y="18" width="18" height="18" rx="2.6" fill="#B58BC9" stroke="rgba(0,0,0,.3)" strokeWidth="1.1" />
-        <rect x="18" y="18" width="18" height="18" rx="2.6" fill="#B58BC9" stroke="rgba(0,0,0,.3)" strokeWidth="1.1" />
+      {/* a loose tile waiting on the felt */}
+      <g transform="translate(84 130) rotate(-18)" opacity="0.96">
+        <rect x="0" y="0" width="18" height="18" rx="2.6" fill="#8BAA4A" stroke="rgba(0,0,0,.3)" strokeWidth="1.1" />
+        <rect x="18" y="0" width="18" height="18" rx="2.6" fill="#8BAA4A" stroke="rgba(0,0,0,.3)" strokeWidth="1.1" />
       </g>
 
-      {/* a docket on the felt */}
-      <g transform="translate(203 226) rotate(3.5)">
-        <rect x="0" y="1.5" width="112" height="34" rx="3" fill="rgba(0,0,0,.3)" />
-        <rect x="0" y="0" width="112" height="34" rx="3" fill="#F3E7CE" />
-        <circle cx="11" cy="11" r="2.6" fill="#C6411D" />
-        <text x="19" y="15" fontFamily="Karla Variable, sans-serif" fontWeight="800" fontSize="11.5" fill="#15201B">
+      {/* a docket on the felt, between the puzzle and the bottom tokens */}
+      <g transform="translate(131 204) rotate(-2)">
+        <rect x="0" y="1.5" width="98" height="30" rx="3" fill="rgba(0,0,0,.3)" />
+        <rect x="0" y="0" width="98" height="30" rx="3" fill="#F3E7CE" />
+        <circle cx="10" cy="10.5" r="2.5" fill="#B03516" />
+        <text x="17" y="13.5" fontFamily="Karla Variable, sans-serif" fontWeight="800" fontSize="10.5" fill="#15201B">
           Round 2
         </text>
-        <text x="19" y="28" fontFamily="Karla Variable, sans-serif" fontWeight="600" fontSize="11" fill="#42544B">
-          2 infected
+        <text x="17" y="25" fontFamily="Karla Variable, sans-serif" fontWeight="650" fontSize="10" fill="#42544B">
+          1 infected
         </text>
       </g>
     </svg>

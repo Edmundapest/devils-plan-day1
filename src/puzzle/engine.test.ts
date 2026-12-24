@@ -315,3 +315,43 @@ describe('turn rotation', () => {
     expect(v1.turnsOn).toBe(false);
   });
 });
+
+describe('puzzle room hygiene', () => {
+  it('de-duplicates names, kicks in the lobby, reseats, and deals again', () => {
+    let s = createPuzzleState('ROOM', { clientId: 'a', name: 'Ana' }, 'online', T0);
+    const j1 = joinPuzzle(s, { clientId: 'b', name: 'bo' }, T0);
+    expect(j1.state.players[1].name).toBe('bo');
+    s = joinPuzzle(j1.state, { clientId: 'c', name: 'Bo' }, T0).state;
+    expect(s.players[2].name).toBe('Bo 2');
+    s = actPuzzle(s, 'a', { type: 'kick', id: 'c' }, T0);
+    expect(s).not.toBe(j1.state);
+    expect(s.players.map((p) => p.id)).toEqual(['a', 'b']);
+    expect(s.players.map((p) => p.seat)).toEqual([0, 1]);
+    // non-host kick is ignored
+    expect(actPuzzle(s, 'c', { type: 'kick', id: 'b' }, T0)).toBe(s);
+
+    s = actPuzzle(s, 'a', { type: 'start' }, T0 + 10);
+    s = tickPuzzle(s, s.countdownEndsAt);
+    const sol = s.puzzles[0].solution[0];
+    s = actPuzzle(s, 'a', { type: 'place', piece: sol.piece, orient: sol.orient, anchor: sol.anchor }, s.countdownEndsAt + 100);
+    // solve the rest to end the match quickly
+    let now = s.countdownEndsAt + 200;
+    for (const step of s.puzzles[0].solution.slice(1)) {
+      s = actPuzzle(s, 'a', { type: 'place', piece: step.piece, orient: step.orient, anchor: step.anchor }, now += 50);
+    }
+    expect(s.phase).toBe('solved');
+    // jump to the end of the whole match by timeout on the next puzzle
+    s = tickPuzzle(s, s.nextAt);
+    s = tickPuzzle(s, s.countdownEndsAt);
+    expect(s.phase).toBe('solving');
+    s = tickPuzzle(s, s.puzzleEndsAt);
+    expect(s.phase).toBe('failed');
+    s = tickPuzzle(s, s.nextAt);
+    expect(s.phase).toBe('ended');
+    const again = actPuzzle(s, 'a', { type: 'again' }, now + 99999);
+    expect(again.phase).toBe('lobby');
+    expect(again.players.every((p) => p.solved === 0)).toBe(true);
+    expect(again.results).toBe(null);
+    expect(again.puzzles.length).toBe(0);
+  });
+});

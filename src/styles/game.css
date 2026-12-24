@@ -66,6 +66,13 @@
   margin-top: auto;
   padding: 26px 0 calc(14px + var(--safe-b));
   background: linear-gradient(to top, rgba(7, 26, 22, 0.98) 62%, rgba(7, 26, 22, 0));
+  pointer-events: none;
+}
+
+.cta-dock .btn,
+.cta-dock .dock-note,
+.cta-dock .waiting-note {
+  pointer-events: auto;
 }
 
 .dock-block {
