@@ -1,0 +1,13 @@
+import { launch, BASE, SHOTS } from './pw.mjs';
+const browser = await launch();
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const page = await ctx.newPage();
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[console]', m.type(), m.text()); });
+page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+await page.goto(BASE, { waitUntil: 'networkidle' });
+await page.waitForTimeout(1800);
+await page.screenshot({ path: `${SHOTS}/home-top.png` });
+await page.screenshot({ path: `${SHOTS}/home-full.png`, fullPage: true });
+const h = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, sh: document.documentElement.scrollHeight }));
+console.log('dims', h);
+await browser.close();

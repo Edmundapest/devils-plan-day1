@@ -1,0 +1,358 @@
+.home {
+  padding-bottom: 38px;
+  min-height: 100dvh;
+}
+
+.home .wrap {
+  max-width: 1000px;
+}
+
+.home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: calc(14px + var(--safe-t));
+  padding-bottom: 6px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.seal {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--vermilion);
+  color: #1c0e07;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 2px rgba(243, 231, 206, 0.32), 0 3px 0 var(--vermilion-2);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 23px;
+  font-variation-settings: 'opsz' 72, 'SOFT' 20, 'WONK' 1;
+  transform: rotate(-4deg);
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: 'opsz' 40, 'SOFT' 42, 'WONK' 1;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 12.5px;
+  color: rgba(243, 231, 206, 0.66);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.hero-art {
+  margin: 0 -12px;
+}
+
+.table-scene {
+  width: 100%;
+  height: auto;
+  max-width: 540px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.hero-thread {
+  stroke-dasharray: 168;
+  stroke-dashoffset: 168;
+  animation: thread-draw 1.15s cubic-bezier(0.3, 0.7, 0.2, 1) 0.5s forwards;
+}
+
+@keyframes thread-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-token-hot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: token-heat 3.6s ease-in-out 1.7s infinite;
+}
+
+@keyframes token-heat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.hero-copy {
+  padding-top: 2px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(46px, 13.2vw, 84px);
+  color: var(--bone);
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+.hero-copy p {
+  color: rgba(243, 231, 206, 0.8);
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+
+.hero-copy em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--bone);
+}
+
+/* ------------------------------ invitations ------------------------------ */
+
+.invites {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin-top: 28px;
+}
+
+.invite {
+  padding: 18px 18px 18px;
+  scroll-margin-top: 20px;
+}
+
+.invite-virus {
+  transform: rotate(-0.7deg);
+}
+
+.invite-puzzle {
+  transform: rotate(0.6deg);
+}
+
+.invite-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.invite-vignette {
+  flex: 0 0 auto;
+  margin: -8px -6px -8px 0;
+}
+
+.invite-title {
+  font-size: clamp(33px, 9.4vw, 46px);
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.invite-blurb {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.46;
+  max-width: 42ch;
+}
+
+.invite-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 16px;
+}
+
+.invite-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.invite-sub-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.invite-rules {
+  font-size: 15px;
+  color: var(--ink);
+  padding: 8px 4px;
+}
+
+/* ------------------------------ day one slip ------------------------------ */
+
+.dayone {
+  margin-top: 30px;
+}
+
+.dayone-slip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 620px;
+  padding: 20px;
+}
+
+.dayone-slip p {
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.52;
+  max-width: 56ch;
+}
+
+.dayone-slip .stamp {
+  align-self: flex-start;
+}
+
+.dayone-slip .linkish {
+  font-size: 15px;
+  padding: 4px 0;
+}
+
+/* ------------------------------ footer ------------------------------ */
+
+.home-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(243, 231, 206, 0.14);
+  color: rgba(243, 231, 206, 0.62);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.home-foot p {
+  max-width: 62ch;
+}
+
+.home-foot a {
+  color: rgba(243, 231, 206, 0.85);
+  text-underline-offset: 2px;
+}
+
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--bone);
+  font: 700 13.5px var(--font-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ------------------------------ desktop / tablet ------------------------------ */
+
+@media (min-width: 560px) {
+  .invites {
+    align-items: stretch;
+  }
+  .invite {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 880px) {
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 34px;
+    padding-top: 10px;
+  }
+  .hero-art {
+    flex: 0 0 48%;
+    margin: 0;
+  }
+  .hero-copy {
+    flex: 1 1 52%;
+  }
+  .hero-copy h1 {
+    font-size: clamp(64px, 6.8vw, 100px);
+  }
+  .hero-copy p {
+    font-size: 18.5px;
+  }
+  .invites {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 36px;
+    margin-top: 20px;
+  }
+  .invite {
+    flex: 1 1 0;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 22px 20px;
+  }
+  .invite-actions {
+    margin-top: auto;
+  }
+  .invite-facts {
+    margin-bottom: 18px;
+  }
+  .invite-virus {
+    transform: rotate(-0.9deg);
+  }
+  .invite-puzzle {
+    transform: rotate(0.8deg) translateY(10px);
+  }
+}
+
+@media (max-width: 389px) {
+  .brand-sub {
+    display: none;
+  }
+  .brand-title {
+    font-size: 18.5px;
+  }
+  .home-top .btn-sm {
+    padding: 0 11px;
+  }
+}

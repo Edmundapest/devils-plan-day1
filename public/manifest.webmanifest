@@ -1,0 +1,31 @@
+{
+  "name": "The Devil's Plan · Day One",
+  "short_name": "Day One",
+  "description": "The Virus Game and the Cooperative Puzzle from Day 1 of The Devil's Plan. Play online or on one phone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E2A23",
+  "theme_color": "#0E2A23",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-any.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
