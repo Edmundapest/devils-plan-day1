@@ -1,0 +1,2168 @@
+/* ------------------------------------------------------------------ */
+/* Shared mini-game controls                                           */
+/* ------------------------------------------------------------------ */
+
+.m-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.m-pick {
+  min-height: 44px;
+  padding: 6px 13px;
+  border-radius: 10px;
+  border: 2px solid rgba(21, 32, 27, 0.24);
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--ink);
+  font: 800 15px var(--font-text);
+  cursor: pointer;
+  line-height: 1.2;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.m-pick.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bone);
+}
+
+.m-pick:disabled {
+  opacity: 0.38;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.m-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 2px solid rgba(21, 32, 27, 0.22);
+  background: rgba(255, 255, 255, 0.32);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-text);
+  touch-action: manipulation;
+}
+
+.m-opt b {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.m-opt span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+.m-opt.on {
+  border-color: var(--ink);
+  background: rgba(226, 176, 74, 0.28);
+}
+
+.m-opt:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.m-scores {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.m-score {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 2px;
+  border-bottom: 1px dashed rgba(21, 32, 27, 0.18);
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.m-score b {
+  color: var(--ink);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.m-score.me {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.rr-log {
+  padding: 12px 14px;
+}
+
+.rr-log p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin: 4px 0;
+  font-weight: 600;
+}
+
+.rr-log p.last {
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.sh-lines {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.sh-lines li {
+  margin: 3px 0;
+}
+
+/* ------------------------------ Rules Race ------------------------------ */
+
+.rr-card {
+  padding: 12px 10px 12px;
+}
+
+.rr-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.rr-cell {
+  position: relative;
+  border-radius: 7px;
+  background: rgba(21, 32, 27, 0.06);
+  padding: 12px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 46px;
+}
+
+.rr-cell.office {
+  background: rgba(226, 176, 74, 0.35);
+}
+
+.rr-cell.goal {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.rr-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.rr-cell.goal .rr-num {
+  color: var(--bone);
+}
+
+.rr-dots {
+  display: flex;
+  gap: 2px;
+  min-height: 12px;
+}
+
+.rr-dots i,
+.rr-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid rgba(21, 32, 27, 0.6);
+  flex: 0 0 auto;
+}
+
+.rr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.rr-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.rr-tag.me {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ------------------------------ Secret Number ------------------------------ */
+
+.sn-clues {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sn-clues li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink);
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(21, 32, 27, 0.05);
+}
+
+.sn-clues em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 750;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.sn-sym {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bone);
+  font-weight: 800;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+}
+
+.sn-inputs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.sn-input {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.sn-input .input {
+  text-align: center;
+  padding: 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ------------------------------ Zoo ------------------------------ */
+
+.z-pat {
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.z-pat b {
+  color: var(--ink);
+}
+
+.z-grid-wrap {
+  padding: 12px;
+}
+
+.z-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.z-cell {
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(21, 32, 27, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.14);
+  font: 800 19px var(--font-text);
+  color: rgba(21, 32, 27, 0.75);
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.z-cell.filled {
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  color: #15201b;
+}
+
+.z-cell.open {
+  cursor: pointer;
+  background: rgba(226, 176, 74, 0.22);
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+}
+
+.z-lots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.z-lot {
+  border: 1.5px solid rgba(21, 32, 27, 0.18);
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 0;
+}
+
+.z-lot-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+
+.z-lot-tiles {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.z-tile {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font: 800 15px var(--font-text);
+  color: #15201b;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------ Hexagon ------------------------------ */
+
+.hx-card {
+  padding: 12px 10px;
+}
+
+.hx-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.hx-row {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+
+.hx-cell {
+  width: 52px;
+  height: 46px;
+  border: 0;
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  background: rgba(21, 32, 27, 0.08);
+  color: var(--ink);
+  font: 750 19px var(--font-display);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hx-cell.hidden {
+  background: rgba(21, 32, 27, 0.05);
+  color: var(--ink-3);
+}
+
+.hx-cell.sel {
+  background: var(--brass);
+}
+
+.hx-cell.found:not(.sel):not(.hidden) {
+  background: rgba(63, 148, 136, 0.28);
+}
+
+.hx-cell.found.hidden:not(.sel) {
+  color: #236960;
+  background: rgba(63, 148, 136, 0.2);
+}
+
+.hx-found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* ------------------------------ Laying Grass / Lay the Grass / Four in a row ------------------------------ */
+
+.lg-card {
+  padding: 12px;
+}
+
+.lg-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.lg-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(21, 32, 27, 0.07);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: #e9f5d8;
+  cursor: default;
+}
+
+.lg-cell.owned {
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.3);
+}
+
+.lg-cell.grass {
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.28);
+}
+
+.lg-cell.tree {
+  font-size: 17px;
+  border-radius: 50%;
+}
+
+.lg-cell.anchor {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+}
+
+.lg-cell .anchor-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: rgba(226, 176, 74, 0.8);
+}
+
+.lg-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.lg-offer {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 2px solid rgba(21, 32, 27, 0.24);
+  background: transparent;
+  font: 800 14px var(--font-text);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lg-offer.on {
+  background: var(--ink);
+  color: var(--bone);
+  border-color: var(--ink);
+}
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.ft-cell {
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(21, 32, 27, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.14);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.ft-cell:disabled {
+  cursor: default;
+}
+
+.ft-stone {
+  width: 60%;
+  height: 15px;
+  border-radius: 50%;
+  display: block;
+  opacity: 0.55;
+  border: 1.5px solid rgba(0, 0, 0, 0.4);
+  flex: 0 0 auto;
+}
+
+.ft-stone.top {
+  opacity: 1;
+  height: 19px;
+  box-shadow: 0 0 0 1.5px rgba(243, 231, 206, 0.7);
+}
+
+.ft-empty {
+  color: rgba(21, 32, 27, 0.25);
+  font-weight: 800;
+}
+
+/* ------------------------------ Equation High-Low ------------------------------ */
+
+.hl-hand {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.hl-card {
+  position: relative;
+  width: 54px;
+  height: 64px;
+  border: 0;
+  border-radius: 9px;
+  background: #e9dbbd;
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.24), 0 3px 0 rgba(0, 0, 0, 0.28);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.hl-card b {
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.hl-card em {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--ink);
+  color: var(--bone);
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  line-height: 17px;
+  text-align: center;
+}
+
+.hl-card.on {
+  background: var(--brass);
+  box-shadow: inset 0 0 0 2.5px rgba(21, 32, 27, 0.75);
+}
+
+.hl-card:disabled {
+  opacity: 0.7;
+}
+
+.hl-ops {
+  margin: 4px 0 2px;
+}
+
+.hl-ops .m-pick {
+  min-width: 44px;
+  text-align: center;
+}
+
+/* ------------------------------ Crooked Cops ------------------------------ */
+
+.cc-grid-card {
+  padding: 12px;
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.cc-cell {
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(21, 32, 27, 0.07);
+  font: 800 17px var(--font-text);
+  color: var(--ink);
+  padding: 0;
+  cursor: default;
+}
+
+.cc-cell.reach {
+  background: rgba(226, 176, 74, 0.4);
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+  cursor: pointer;
+}
+
+.cc-cell.me {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.cc-cell.traced:not(.me) {
+  color: var(--vermilion-2);
+}
+
+/* ------------------------------ Remove One ------------------------------ */
+
+.ro-hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ro-card {
+  position: relative;
+  min-width: 48px;
+  height: 58px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--bone);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.24), 0 3px 0 rgba(0, 0, 0, 0.32);
+  font: 800 23px var(--font-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  touch-action: manipulation;
+}
+
+.ro-card.on {
+  background: var(--brass);
+  box-shadow: inset 0 0 0 2.5px rgba(21, 32, 27, 0.75);
+}
+
+.ro-card.keep {
+  background: #e9dbbd;
+}
+
+.ro-card.keep em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ro-card.static {
+  cursor: default;
+  background: #e9dbbd;
+}
+
+.ro-card.gone {
+  opacity: 0.35;
+  box-shadow: none;
+}
+
+.ro-card em {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ------------------------------ Unknown ------------------------------ */
+
+.un-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.un-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.25);
+}
+
+.un-cell.reach {
+  cursor: pointer;
+  box-shadow: 0 0 0 3px var(--brass), inset 0 0 0 1.5px rgba(0, 0, 0, 0.3);
+}
+
+.un-cell.centre {
+  color: var(--brass);
+}
+
+.un-star {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.un-here {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.un-here i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #15201b;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.un-rules {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.un-rules p {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.un-rules p.on {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+/* ------------------------------ Time Auction ------------------------------ */
+
+.ta-last {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1.5px dashed rgba(21, 32, 27, 0.2);
+}
+
+/* ------------------------------ The Well ------------------------------ */
+
+.well-phrase {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px 8px;
+}
+
+.well-letter {
+  width: 26px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1.5px dashed rgba(21, 32, 27, 0.28);
+  display: grid;
+  place-items: center;
+  font: 800 17px var(--font-display);
+  color: var(--ink-3);
+}
+
+.well-letter.on {
+  border: 0;
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.well-letter.now {
+  border: 2px solid var(--vermilion-2);
+  color: var(--vermilion-2);
+  background: rgba(234, 90, 54, 0.1);
+}
+
+.well-bricks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 12px;
+}
+
+.well-brick {
+  min-height: 44px;
+  border-radius: 7px;
+  border: 0;
+  background: #e9dbbd;
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.22), 0 2px 0 rgba(0, 0, 0, 0.25);
+  font: 750 14.5px var(--font-text);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.well-brick.on {
+  background: rgba(63, 148, 136, 0.4);
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+/* ------------------------------ Halloween Monster ------------------------------ */
+
+.hm-monsters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.hm-mon {
+  border: 0;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  cursor: default;
+  font-family: var(--font-text);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.hm-mon.target {
+  cursor: pointer;
+  box-shadow: 0 0 0 3px var(--vermilion-2), var(--shadow-paper);
+}
+
+.hm-mon.dead {
+  opacity: 0.72;
+}
+
+.hm-name {
+  font: 750 18px var(--font-display);
+}
+
+.hm-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(21, 32, 27, 0.12);
+  overflow: hidden;
+}
+
+.hm-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.hm-num {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+.hm-vp {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* ------------------------------ Sniper Hold'em ------------------------------ */
+
+.sh-table {
+  padding: 14px;
+}
+
+.sh-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.sh-tag {
+  flex: 0 0 68px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sh-row .ro-card {
+  min-width: 40px;
+  height: 46px;
+  font-size: 20px;
+  padding: 0 6px;
+}
+
+.sh-note {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ink-2);
+  margin-left: 4px;
+}
+
+/* ------------------------------ Treasure Island ------------------------------ */
+
+.ti-card {
+  padding: 10px;
+}
+
+.ti-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 2px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.ti-cell {
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 4px;
+  background: #1b3a51;
+  color: rgba(243, 231, 206, 0.3);
+  font: 800 13px var(--font-text);
+  padding: 0;
+  cursor: default;
+}
+
+.ti-cell.rev {
+  background: #e9dbbd;
+  color: var(--ink-2);
+}
+
+.ti-cell.reach {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+}
+
+.ti-cell.me {
+  background: var(--ink);
+  color: var(--bone);
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+
+.ti-cell.clue {
+  color: #9a7424;
+}
+
+.ti-cell.hoard {
+  color: var(--vermilion-2);
+}
+
+/* ------------------------------ Triple Dice ------------------------------ */
+
+.td-dice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 4px;
+}
+
+/* ------------------------------ Balance Mancala ------------------------------ */
+
+.bm-card {
+  padding: 10px 8px 10px;
+}
+
+.bm-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.bm-space {
+  min-height: 62px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(21, 32, 27, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 5px;
+  cursor: default;
+  font-family: var(--font-text);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.bm-space.can {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+  background: rgba(226, 176, 74, 0.18);
+}
+
+.bm-space.devil {
+  background: #15201b;
+  color: var(--bone);
+}
+
+.bm-space.devil.can {
+  background: #15201b;
+}
+
+.bm-space.angel {
+  background: rgba(243, 231, 206, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.3);
+}
+
+.bm-label {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bm-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: block;
+}
+
+.bm-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  justify-content: center;
+  min-height: 8px;
+}
+
+.bm-pieces i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+/* ------------------------------ Doubt and Bet ------------------------------ */
+
+.db-hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+
+.db-card {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font: 800 13px var(--font-text);
+  color: #15201b;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------ Big Small ------------------------------ */
+
+.bs-table {
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 10px;
+}
+
+.bs-dealer,
+.bs-duel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bs-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bs-big {
+  font-size: 58px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* ------------------------------ Questions and Truth ------------------------------ */
+
+.qt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.qt-card {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 46px;
+  padding: 0 5px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--bone);
+  font: 800 16px var(--font-text);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.35);
+}
+
+.qt-card.red {
+  color: #ff9a78;
+}
+
+.qt-card.sm {
+  min-width: 32px;
+  height: 36px;
+  font-size: 13px;
+}
+
+.qt-decoys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.qt-decoy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 2px solid rgba(21, 32, 27, 0.2);
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+.qt-decoy:hover {
+  border-color: var(--ink);
+}
+
+.qt-q {
+  font-size: 13.5px;
+}
+
+/* ------------------------------ Either Or ------------------------------ */
+
+.eo-recall {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+/* ------------------------------ Heavy 13 ------------------------------ */
+
+.h13-scales {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.h13-scale {
+  position: relative;
+  padding: 18px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.h13-col {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+}
+
+.h13-scale b {
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.h13-scale.hot b {
+  color: var(--vermilion-2);
+}
+
+.h13-rocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  min-height: 16px;
+}
+
+.h13-rocks i {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+  color: #15201b;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.h13-max {
+  font-size: 10.5px;
+  font-weight: 750;
+  color: var(--ink-3);
+}
+
+/* ------------------------------ Memory Poker ------------------------------ */
+
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.mp-grid3 {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.mp-card {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  font-size: 21px;
+}
+
+/* ------------------------------ Piece Puzzle ------------------------------ */
+
+.pz-card {
+  padding: 10px;
+}
+
+.pz-card .staticboard {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.pz-card .pz-controls {
+  margin-top: 8px;
+}
+
+.pz-card .pz-tray {
+  margin-top: 8px;
+}
+
+/* ------------------------------ Mystery Stock Market ------------------------------ */
+
+.ms-tablewrap {
+  padding: 10px 8px;
+  overflow-x: auto;
+}
+
+.ms-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-table th,
+.ms-table td {
+  padding: 4px 5px;
+  text-align: right;
+  border-bottom: 1px dashed rgba(21, 32, 27, 0.16);
+  font-weight: 700;
+}
+
+.ms-table th:first-child,
+.ms-table td:first-child {
+  text-align: left;
+  font-weight: 800;
+}
+
+.ms-table th {
+  color: var(--ink-3);
+  font-size: 11px;
+}
+
+.ms-table .dim {
+  color: rgba(21, 32, 27, 0.25);
+}
+
+/* ------------------------------ Russian Roulette ------------------------------ */
+
+.rr2-chambers {
+  padding: 12px 8px;
+}
+
+.rr2-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.rr2-chamber {
+  border-radius: 8px;
+  background: rgba(21, 32, 27, 0.07);
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.rr2-chamber.me {
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+  background: rgba(226, 176, 74, 0.2);
+}
+
+.rr2-lamp {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+.rr2-hole {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #15201b;
+  color: var(--bone);
+  font: 800 17px var(--font-text);
+  display: grid;
+  place-items: center;
+}
+
+.rr2-hole.bullet,
+.rr2-hole.mine {
+  background: var(--vermilion);
+  color: #1c0e07;
+}
+
+.rr2-letter {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+/* ------------------------------ Secret Code ------------------------------ */
+
+.sc-rulelist {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.sc-gridcard {
+  padding: 12px 10px;
+}
+
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.sc-cardx {
+  border: 0;
+  border-radius: 7px;
+  background: #15201b;
+  color: var(--bone);
+  padding: 5px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  cursor: pointer;
+  font-family: var(--font-text);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.4);
+  min-width: 0;
+}
+
+.sc-cardx b {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sc-cardx span {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.sc-cardx.red span {
+  color: #ff9a78;
+}
+
+.sc-cardx.on {
+  background: var(--brass);
+  color: #15201b;
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+
+.sc-cardx.on.red span {
+  color: #5a1a08;
+}
+
+.sc-fails {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--vermilion-3);
+  background: rgba(234, 90, 54, 0.1);
+  border: 1.5px solid rgba(198, 65, 29, 0.3);
+  border-radius: 8px;
+  padding: 8px 10px;
+  line-height: 1.4;
+}
+
+.sc-fails ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* ------------------------------ Gem Black Market ------------------------------ */
+
+.gb-mine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 4px;
+}
+
+.gb-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gb-value {
+  font-size: 32px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.gb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.gb-cardx {
+  border: 0;
+  border-radius: 8px;
+  background: #1b3a51;
+  color: var(--bone);
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font: 800 12.5px var(--font-text);
+  cursor: pointer;
+  min-height: 58px;
+}
+
+.gb-cardx em {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 650;
+  opacity: 0.65;
+}
+
+/* ------------------------------ Auction Bingo ------------------------------ */
+
+.ab-cardwrap {
+  padding: 12px;
+}
+
+.ab-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.ab-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background: rgba(21, 32, 27, 0.06);
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  opacity: 0.5;
+}
+
+.ab-cell.on {
+  opacity: 1;
+  background: rgba(226, 176, 74, 0.22);
+  box-shadow: inset 0 0 0 2px rgba(21, 32, 27, 0.55);
+}
+
+.ab-cell i {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* ------------------------------ Symmetrical Puzzle ------------------------------ */
+
+.sy-card {
+  padding: 12px;
+}
+
+.sy-grid {
+  display: grid;
+  gap: 5px;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.sy-cell {
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(21, 32, 27, 0.07);
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.12);
+  padding: 0;
+}
+
+.sy-cell.on {
+  background: var(--brass);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.3);
+}
+
+.sy-cell.tap {
+  cursor: pointer;
+}
+
+.sy-cell.on.tap {
+  background: #e9dbbd;
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+}
+
+/* ------------------------------ Hidden Word ------------------------------ */
+
+.hw-clue {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(21, 32, 27, 0.16);
+}
+
+.hw-clue:last-of-type {
+  border-bottom: 0;
+}
+
+.hw-clue-k {
+  flex: 0 0 50px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hw-clue p {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+/* ------------------------------ Tower of Equations ------------------------------ */
+
+.te-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.te-slot {
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bone);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px rgba(21, 32, 27, 0.3), 0 3px 0 rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.te-slot.op {
+  background: #e9dbbd;
+}
+
+.te-slot.sel {
+  box-shadow: 0 0 0 3px var(--brass), 0 3px 0 rgba(0, 0, 0, 0.32);
+}
+
+.te-face {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.te-spare-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.te-spare-row .te-slot {
+  width: 48px;
+  flex: 0 0 48px;
+}
+
+.te-spare-label {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ink-3);
+}
+
+/* ------------------------------ Flags ------------------------------ */
+
+.fl-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1.5px rgba(21, 32, 27, 0.45);
+}
+
+.fl-stage {
+  padding: 22px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.fl-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  padding: 9px;
+}
+
+.fl-cell {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.fl-cell.marked {
+  box-shadow: 0 0 0 3px var(--vermilion);
+  border-radius: 5px;
+}
+
+.fl-cell .sd-mark {
+  border-radius: 4px;
+  font-size: 24px;
+}
+
+.fl-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.fl-mini {
+  display: block;
+  border-radius: 5px;
+  position: relative;
+}
+
+.fl-mini.target {
+  box-shadow: 0 0 0 3px var(--cure);
+}
+
+.fl-mini.hit {
+  box-shadow: 0 0 0 3px var(--cure);
+}
+
+.fl-mini.miss {
+  box-shadow: 0 0 0 3px var(--vermilion);
+}
+
+/* ------------------------------ Hit, Stay ------------------------------ */
+
+/* uses shared ro-hand / ro-card */
+
+/* ------------------------------ Gradation ------------------------------ */
+
+.gr-cups {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 12px 10px;
+}
+
+.gr-cup {
+  position: relative;
+  border: 0;
+  border-radius: 8px 8px 11px 11px;
+  background: var(--bone);
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.25), 0 3px 0 rgba(0, 0, 0, 0.28);
+  padding: 8px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.gr-cup.static {
+  cursor: default;
+}
+
+.gr-cup.sel {
+  box-shadow: 0 0 0 3px var(--brass), 0 3px 0 rgba(0, 0, 0, 0.28);
+}
+
+.gr-cup.hiddenc {
+  background: #e2d5b8;
+  color: var(--ink-3);
+}
+
+.gr-cup.revealed {
+  background: var(--bone);
+}
+
+.gr-num {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gr-cup i {
+  width: 60%;
+  height: 5px;
+  border-radius: 3px;
+  display: block;
+}
+
+.gr-cup:disabled {
+  cursor: default;
+}
+
+.gr-pool {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.gr-cube {
+  position: relative;
+  height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9dbbd;
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.25), 0 3px 0 rgba(0, 0, 0, 0.28);
+  font: 800 21px var(--font-text);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.gr-cube em {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.gr-cube.on {
+  background: var(--brass);
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+
+.gr-cube.gone {
+  opacity: 0.3;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* ------------------------------ Point Gomoku ------------------------------ */
+
+.pg-card {
+  padding: 10px;
+}
+
+.pg-board {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.pg-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 5px;
+  background: rgba(21, 32, 27, 0.07);
+  display: grid;
+  place-items: center;
+  font: 800 20px var(--font-text);
+  color: var(--ink);
+  line-height: 1;
+}
+
+.pg-cell.offered {
+  background: rgba(226, 176, 74, 0.35);
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+}
+
+.pg-cell.me {
+  color: var(--vermilion-2);
+}
+
+.pg-cell.house {
+  color: var(--ink);
+}
+
+.pg-bidrow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(21, 32, 27, 0.16);
+}
+
+.pg-spot {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+/* ------------------------------ Card Janggi ------------------------------ */
+
+.cj-card {
+  padding: 12px 10px;
+}
+
+.cj-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  max-width: 330px;
+  margin: 0 auto;
+  background: #e9dbbd;
+  padding: 6px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.25);
+}
+
+.cj-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(21, 32, 27, 0.06);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cj-cell.sel {
+  background: rgba(226, 176, 74, 0.4);
+}
+
+.cj-cell.dest {
+  background: rgba(226, 176, 74, 0.25);
+  box-shadow: inset 0 0 0 2px var(--brass-2);
+  cursor: pointer;
+}
+
+.cj-stone {
+  width: 66%;
+  height: 66%;
+  border-radius: 50%;
+  display: block;
+  box-shadow: inset 0 0 0 2px rgba(21, 32, 27, 0.6), 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.cj-cell.me .cj-stone {
+  background: #ea5a36;
+}
+
+.cj-cell.house .cj-stone {
+  background: #e2b04a;
+}
+
+.cj-stone.greatstone {
+  border-radius: 26%;
+  width: 70%;
+  height: 70%;
+  box-shadow: 0 0 0 2.5px var(--ink), inset 0 0 0 2px rgba(243, 231, 206, 0.5), 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------ Color Link ------------------------------ */
+
+.cl-card {
+  padding: 12px;
+}
+
+.cl-board {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.cl-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(21, 32, 27, 0.07);
+  padding: 0;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.1);
+}
+
+.cl-cell.on {
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.35);
+}
+
+.cl-cell.drawing {
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+
+.cl-cell.linked {
+  box-shadow: inset 0 0 0 2px rgba(21, 32, 27, 0.55);
+}
+
+.cl-dot {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  display: block;
+  border: 2.5px solid #15201b;
+}
+
+.cl-dot.end {
+  border-style: double;
+  border-width: 4px;
+}
+
+/* ------------------------------ Equation Traffic Light ------------------------------ */
+
+.tl-card {
+  padding: 12px 10px;
+}
+
+.tl-slots {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}
+
+.tl-slot {
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 6px;
+  background: #e9dbbd;
+  box-shadow: inset 0 0 0 1.5px rgba(21, 32, 27, 0.25);
+  font: 800 19px var(--font-text);
+  color: var(--ink);
+  padding: 0;
+  cursor: pointer;
+}
+
+.tl-slot.sel {
+  box-shadow: 0 0 0 3px var(--brass-2);
+  background: var(--brass);
+}
+
+.tl-keys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.tl-key {
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bone);
+  font: 800 19px var(--font-text);
+  cursor: pointer;
+}
+
+.tl-key.sym {
+  background: rgba(21, 32, 27, 0.55);
+}
+
+.tl-history {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tl-n {
+  flex: 0 0 18px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.tl-fb {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 30px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font: 800 15px var(--font-text);
+  color: #15201b;
+}
+
+.tl-fb.g {
+  background: #3f9488;
+  color: #051512;
+}
+
+.tl-fb.y {
+  background: var(--brass);
+}
+
+.tl-fb.r {
+  background: rgba(21, 32, 27, 0.1);
+  color: rgba(21, 32, 27, 0.5);
+}
+
+/* ------------------------------ Wall Go II pieces ------------------------------ */
+
+.wg-board.two .wg-piece {
+  border-radius: 22%;
+}
+
+.wg-board.two .wg-piece.round {
+  border-radius: 50%;
+}
+
+@media (max-width: 370px) {
+  .hx-cell {
+    width: 46px;
+    height: 41px;
+    font-size: 17px;
+  }
+  .te-face {
+    font-size: 25px;
+  }
+  .tl-slot {
+    font-size: 16px;
+  }
+}
+
+.pz-board.staticboard .pz-cell.anchor {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--brass);
+}

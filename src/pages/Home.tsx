@@ -102,8 +102,8 @@ export function Home() {
         <div className="hero-copy">
           <h1 className="display">Every day. Every season.</h1>
           <p>
-            All three seasons of <em>The Devil’s Plan</em>, day by day: what was played and how each game works, with{' '}
-            <strong>16 games playable</strong> right here on your phone — with friends online or on one shared device.
+            All three seasons of <em>The Devil’s Plan</em>, day by day: what was played and how each game works — and{' '}
+            <strong>every one of them playable</strong> right here on your phone, with friends online or against the house.
           </p>
           <div className="hero-actions">
             <button className="btn btn-v btn-lg" onClick={() => document.getElementById('seasons')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
@@ -126,12 +126,11 @@ export function Home() {
         <div className="dayone-slip paper">
           <span className="stamp stamp-ink">How it works</span>
           <p>
-            Every day has its own page. Each game on it gets a plain-English rules summary; where a fair phone version
-            exists, it has a Play button. Online rooms connect phones directly — no accounts, no install — and everything
-            also runs on one shared device.
+            Every day has its own page. Every game on it has a plain-English rules summary and a Play button: the big group
+            games run online rooms or one shared device, and the rest are solo or against the house. No accounts, no install.
           </p>
           <button className="linkish" onClick={() => navigate('/about')}>
-            What’s playable, what’s adapted, and where the rules come from
+            What’s adapted, what’s online, and where the rules come from
           </button>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../lib/rng';
 import { NMM_ADJ, NMM_LINES, hasMove, nmmActIdx, nmmLocal, nmmOnline, removableFor, type NMMState } from './nineMens';
-import { wgActIdx, wgLocal, wgOnline, validDests, regionsOf } from './wallGo';
+import { wgActIdx, wgLocal, wgOnline, wg2Local, validDests, regionsOf } from './wallGo';
 import { bcActIdx, bcLocal, bcOnline, tigerMoves, goatMoves, type BCState } from './baghChal';
 
 function playRandomNmm(state: NMMState, seed = 7): NMMState {
@@ -355,5 +355,33 @@ describe('Bagh Chal', () => {
     expect(j.admit).toBe(true);
     expect(j.state.started).toBe(true);
     expect(bcOnline.join(j.state, { clientId: 'c', name: 'Cy' }, 0).admit).toBe(false);
+  });
+});
+
+describe('Wall Go II', () => {
+  it('uses round fixed pieces, square placed pieces, and different move shapes', () => {
+    const s = wg2Local.create('Ana', 'Bo', 0);
+    expect(s.variant).toBe('two');
+    expect(s.isRound[8]).toBe(true);
+    expect(s.isRound[12]).toBe(true);
+    expect(s.stage).toBe('placing');
+    // complete the placement phase: all free pieces are square
+    let t = s;
+    for (const cell of [24, 26, 28, 30]) t = wgActIdx(t, t.turn, { type: 'place', cell });
+    expect(t.stage).toBe('moving');
+    expect(t.isRound[24]).toBe(false);
+    // round piece at (1,1)=8: can step 1 and then turn 1, never straight on, never stay
+    const dests = validDests(t, 8);
+    expect(dests).not.toContain(8); // must move
+    expect(dests).not.toContain(10); // (1,3) two squares straight is not allowed for round pieces
+    expect(dests).toContain(16); // (2,2): one down then one right
+    expect(dests).toContain(14); // (2,0): one down then one left
+    expect(dests).toContain(7); // one step to (1,0)
+    // square piece at (0,0)=0: one or two squares straight, never diagonal
+    const sq = validDests(t, 0);
+    expect(sq).toContain(1);
+    expect(sq).toContain(2);
+    expect(sq).not.toContain(8);
+    expect(sq).not.toContain(0);
   });
 });

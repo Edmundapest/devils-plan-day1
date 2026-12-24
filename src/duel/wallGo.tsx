@@ -17,12 +17,14 @@ export type WGAction =
 
 export interface WGState {
   game: 'wallgo';
+  variant: 'classic' | 'two';
   code: string;
   hostId: string;
   players: DuelPlayer[];
   started: boolean;
   stage: 'placing' | 'moving' | 'over';
   cells: number[]; // 0 empty, 1 p0, 2 p1
+  isRound: boolean[]; // Wall Go II: round pieces move differently from square ones
   wallsV: boolean[];
   wallsH: boolean[];
   queue: number[]; // placement order
@@ -36,8 +38,10 @@ export interface WGState {
 }
 
 export interface WGView extends DuelViewBase {
+  variant: 'classic' | 'two';
   stage: 'placing' | 'moving' | 'over';
   cells: number[];
+  isRound: boolean[];
   wallsV: boolean[];
   wallsH: boolean[];
   placeIdx: number;
@@ -49,6 +53,8 @@ export interface WGLike {
   cells: number[];
   wallsV: boolean[];
   wallsH: boolean[];
+  isRound?: boolean[];
+  variant?: 'classic' | 'two';
 }
 
 function clone(s: WGState): WGState {
@@ -86,7 +92,53 @@ export function openSides(s: WGLike, cell: number): WGSide[] {
 
 export function validDests(s: WGLike, from: number): number[] {
   const found = new Set<number>();
-  if (openSides(s, from).length > 0) found.add(from); // staying is a 0-step move
+  const dirs: [WGSide, number, number][] = [
+    ['U', -1, 0],
+    ['D', 1, 0],
+    ['L', 0, -1],
+    ['R', 0, 1],
+  ];
+  const stepTo = (cell: number, side: WGSide): number => {
+    const [r, c] = rc(cell);
+    const [, dr, dc] = dirs.find((d) => d[0] === side)!;
+    const rr = r + dr;
+    const cc = c + dc;
+    if (rr < 0 || rr >= WG_N || cc < 0 || cc >= WG_N) return -1;
+    return idx(rr, cc);
+  };
+  if (s.variant === 'two' && s.isRound) {
+    const round = s.isRound[from];
+    if (round) {
+      // one step, then optionally one more to the left or right of that step (never straight on)
+      for (const [d1] of dirs) {
+        if (!openSides(s, from).includes(d1)) continue;
+        const mid = stepTo(from, d1);
+        if (mid < 0 || s.cells[mid] !== 0) continue;
+        if (openSides(s, mid).length > 0) found.add(mid);
+        const side = d1 === 'U' || d1 === 'D' ? (['L', 'R'] as WGSide[]) : (['U', 'D'] as WGSide[]);
+        for (const d2 of side) {
+          if (!openSides(s, mid).includes(d2)) continue;
+          const end = stepTo(mid, d2);
+          if (end < 0 || s.cells[end] !== 0) continue;
+          if (openSides(s, end).length > 0) found.add(end);
+        }
+      }
+      return [...found];
+    }
+    // square piece: 1 or 2 squares straight, never staying
+    for (const [d1] of dirs) {
+      let cur = from;
+      for (let step = 1; step <= 2; step++) {
+        if (!openSides(s, cur).includes(d1)) break;
+        const nb = stepTo(cur, d1);
+        if (nb < 0 || s.cells[nb] !== 0) break;
+        if (openSides(s, nb).length > 0) found.add(nb);
+        cur = nb;
+      }
+    }
+    return [...found];
+  }
+  if (openSides(s, from).length > 0) found.add(from); // classic: staying is a 0-step move
   const seen = new Set<number>([from]);
   let frontier = [from];
   for (let step = 0; step < 2; step++) {
@@ -194,10 +246,14 @@ function finishIfClosed(s: WGState): boolean {
 function freshGame(s: WGState, first: 0 | 1): void {
   s.firstPlayer = first;
   s.cells = new Array(WG_CELLS).fill(0);
+  s.isRound = new Array(WG_CELLS).fill(false);
   s.cells[idx(1, 1)] = 1;
   s.cells[idx(5, 5)] = 1;
   s.cells[idx(1, 5)] = 2;
   s.cells[idx(5, 1)] = 2;
+  if (s.variant === 'two') {
+    for (const c of [idx(1, 1), idx(5, 5), idx(1, 5), idx(5, 1)]) s.isRound[c] = true;
+  }
   s.wallsV = new Array(WG_V).fill(false);
   s.wallsH = new Array(WG_H).fill(false);
   s.queue = first === 0 ? [0, 1, 1, 0] : [1, 0, 0, 1];
@@ -221,6 +277,7 @@ export function wgActIdx(state: WGState, actor: 0 | 1, action: WGAction): WGStat
     if (actor !== s.turn || actor !== s.queue[s.placeIdx]) return state;
     if (action.cell < 0 || action.cell >= WG_CELLS || s.cells[action.cell] !== 0) return state;
     s.cells[action.cell] = actor + 1;
+    s.isRound[action.cell] = false;
     s.placeIdx += 1;
     if (s.placeIdx >= s.queue.length) {
       s.stage = 'moving';
@@ -242,6 +299,8 @@ export function wgActIdx(state: WGState, actor: 0 | 1, action: WGAction): WGStat
     if (!validDests(s, from).includes(to)) return state;
     s.cells[from] = 0;
     s.cells[to] = actor + 1;
+    s.isRound[to] = !!s.isRound[from];
+    s.isRound[from] = false;
     s.movedTo = to;
     return s;
   }
@@ -278,15 +337,17 @@ export function wgActIdx(state: WGState, actor: 0 | 1, action: WGAction): WGStat
   return state;
 }
 
-function newState(code: string, hostId: string, players: DuelPlayer[], started: boolean, first: 0 | 1): WGState {
+function newState(code: string, hostId: string, players: DuelPlayer[], started: boolean, first: 0 | 1, variant: 'classic' | 'two' = 'classic'): WGState {
   const s: WGState = {
     game: 'wallgo',
+    variant,
     code,
     hostId,
     players,
     started,
     stage: 'placing',
     cells: new Array(WG_CELLS).fill(0),
+    isRound: new Array(WG_CELLS).fill(false),
     wallsV: new Array(WG_V).fill(false),
     wallsH: new Array(WG_H).fill(false),
     queue: [0, 1, 1, 0],
@@ -306,8 +367,10 @@ export function wgView(state: WGState, viewerId: string | null, ctx: { code: str
   return {
     ...viewBase(state, viewerId, 'wallgo', now),
     code: ctx.code || state.code,
+    variant: state.variant,
     stage: state.stage,
     cells: state.cells.slice(),
+    isRound: state.isRound.slice(),
     wallsV: state.wallsV.slice(),
     wallsH: state.wallsH.slice(),
     placeIdx: state.placeIdx,
@@ -348,6 +411,57 @@ export const wgOnline: OnlineConfig<WGState, WGView, WGAction> = {
 export const wgLocal = {
   create(first: string, second: string, _now: number) {
     return newState('LOCAL', 'p0', [{ id: 'p0', name: first || 'Player 1' }, { id: 'p1', name: second || 'Player 2' }], true, Math.random() < 0.5 ? 0 : 1);
+  },
+  view(s: WGState, now: number) {
+    return wgView(s, null, { code: 'LOCAL' }, now);
+  },
+  act(s: WGState, a: WGAction, _now: number) {
+    if (a.type === 'again') {
+      const c = clone(s);
+      freshGame(c, c.firstPlayer === 0 ? 1 : 0);
+      return c;
+    }
+    return wgActIdx(s, s.turn, a);
+  },
+  again(s: WGState, _now: number) {
+    const c = clone(s);
+    freshGame(c, c.firstPlayer === 0 ? 1 : 0);
+    return c;
+  },
+};
+
+export const wg2Online: OnlineConfig<WGState, WGView, WGAction> = {
+  game: 'wallgo2',
+  create: (code, host) => newState(code, host.clientId, [{ id: host.clientId, name: host.name }], false, 0, 'two'),
+  join: (state, client) => {
+    const existing = state.players.find((p) => p.id === client.clientId);
+    if (existing) return { state, admit: true };
+    if (state.players.length >= 2 || state.started) return { state, admit: false, reason: 'This duel already has its two players.' };
+    const s = clone(state);
+    s.players.push({ id: client.clientId, name: client.name });
+    s.started = true;
+    freshGame(s, Math.random() < 0.5 ? 0 : 1);
+    return { state: s, admit: true };
+  },
+  leave: (state) => state,
+  act: (state, clientId, action) => {
+    const i = state.players.findIndex((p) => p.id === clientId);
+    if (i < 0) return state;
+    if (action.type === 'again') {
+      if (clientId !== state.hostId || !state.started || state.stage !== 'over') return state;
+      const s = clone(state);
+      freshGame(s, s.firstPlayer === 0 ? 1 : 0);
+      return s;
+    }
+    return wgActIdx(state, i as 0 | 1, action);
+  },
+  tick: (state) => state,
+  view: (state, viewerId, ctx) => wgView(state, viewerId, ctx),
+};
+
+export const wg2Local = {
+  create(first: string, second: string, _now: number) {
+    return newState('LOCAL', 'p0', [{ id: 'p0', name: first || 'Player 1' }, { id: 'p1', name: second || 'Player 2' }], true, Math.random() < 0.5 ? 0 : 1, 'two');
   },
   view(s: WGState, now: number) {
     return wgView(s, null, { code: 'LOCAL' }, now);
@@ -439,7 +553,7 @@ export function WallGoBoard({ view, send }: { view: WGView; send: (a: WGAction) 
   return (
     <div className="wg-wrap">
       <section className="paper duel-card wg-card">
-        <div className="wg-board">
+        <div className={cn('wg-board', view.variant === 'two' && 'two')}>
           {view.cells.map((v, i) => {
             const isSel = sel === i;
             const isDest = dests.has(i);
@@ -463,7 +577,7 @@ export function WallGoBoard({ view, send }: { view: WGView; send: (a: WGAction) 
                 onClick={() => tapCell(i)}
                 aria-label={`Square row ${r + 1}, column ${c + 1}${v ? (v === 1 ? ', bone piece' : ', coral piece') : ', empty'}`}
               >
-                {v !== 0 && <span className="wg-piece" style={{ background: WG_COLOR[v - 1] }} />}
+                {v !== 0 && <span className={cn('wg-piece', view.variant === 'two' && view.isRound[i] && 'round')} style={{ background: WG_COLOR[v - 1] }} />}
               </button>
             );
           })}
@@ -528,5 +642,14 @@ export const wgAdapter: DuelAdapter<WGState, WGView, WGAction> = {
       ? 'Tap an empty square to place your free piece. Order: first, second, second, first.'
       : v.movedTo !== null
         ? 'Pick one open side of the square your piece stopped on. Outer edges cannot be walled.'
-        : 'Tap one of your pieces, then a ringed square within two steps. Tap the piece itself to stay put, then build a wall.',
+        : v.variant === 'two'
+          ? 'Wall Go II: you must move. Square pieces go 1–2 straight; round pieces step 1, then may turn 1 left or right. Then build a wall.'
+          : 'Tap one of your pieces, then a ringed square within two steps. Tap the piece itself to stay put, then build a wall.',
+};
+
+export const wg2Adapter: DuelAdapter<WGState, WGView, WGAction> = {
+  ...wgAdapter,
+  key: 'wall-go-2',
+  online: wg2Online,
+  local: wg2Local,
 };

@@ -22,7 +22,6 @@ function PlayableRow({ g }: { g: GameDef }) {
 
 export function AboutPage() {
   const playable = GAMES.filter((g) => g.playable);
-  const rulesOnly = GAMES.filter((g) => !g.playable);
   const total = GAMES.length;
   return (
     <div className="page felt-bg">
@@ -43,7 +42,7 @@ export function AboutPage() {
           <p className="setup-lede">
             Three seasons of <em>The Devil’s Plan</em> are laid out as {SEASONS.length} seasons × 7 day pages. Every game
             from every day is on its day page with a plain-English rules summary. {total} entries in all, and{' '}
-            <b>{playable.length} of them are playable here</b> — the rest are waiting for their turn.
+            <b>all {playable.length} of them are playable here</b>.
           </p>
         </section>
 
@@ -64,7 +63,10 @@ export function AboutPage() {
           <h2 className="card-title display about-h">How faithful are they?</h2>
           <p className="card-note">
             The Virus Game and the Cooperative Puzzle follow the show’s rules closely (scaled tables of 8–11, one move
-            per round and generated 6×6 puzzles are the only changes). The new games keep each game’s core engine:
+            per round and generated 6×6 puzzles are the only changes). Games from later days are mostly <b>single-device
+            editions</b>: where the show needed a dealer, a room of rivals or a live judge, you play against the house
+            or the clock, and where free text was the game (Rules Race, Hidden Word) the game is rebuilt around clear
+            choices. Each intro card says what changed. The originals keep their core engine:
           </p>
           <ul className="about-list">
             <li>
@@ -85,26 +87,21 @@ export function AboutPage() {
               solo challenges built to the show’s briefs.
             </li>
             <li>
-              <b>Nine Men’s Morris</b>, <b>Wall Go</b> and <b>Bagh Chal</b> are full two-player implementations of the
-              rules on their day pages, with online rooms and hot-seat play. Rematches alternate who starts.
+              <b>Nine Men’s Morris</b>, <b>Wall Go</b>, <b>Wall Go II</b> and <b>Bagh Chal</b> are full two-player
+              implementations of the rules on their day pages, with online rooms and hot-seat play. Rematches alternate
+              who starts.
+            </li>
+            <li>
+              <b>Everything else is now playable too.</b> Against the house: Rules Race (clear rule cards instead of free
+              text), Secret Number (a deduction case file), Zoo, Laying Grass, Equation High-Low, 4 Player 3 in a Row,
+              Crooked Cops (solo pursuit), Remove One, Unknown, Time Auction, Halloween Monster, Sniper Hold’em, Triple
+              Dice, Balance Mancala, Doubt and Bet, Big Small, Questions and Truth, Either Or, Heavy 13, Russian
+              Roulette, Gem Black Market, Piggy Bank, Auction Bingo, Hidden Word (hand-written clue sets), Hit Stay,
+              Gradation, Point Gomoku, Card Janggi, Equation Traffic Light and the exile mini-games. Solo puzzles:
+              Hexagon, Montage, The Well, Treasure Island, Mystery Stock Market, Secret Code, Memory Poker, Lay the
+              Grass, Piece Puzzle, Symmetrical Puzzle, Tower of Equations, Flags Around the World and Color Link.
             </li>
           </ul>
-        </section>
-
-        <section className="paper">
-          <h2 className="card-title display about-h">Not playable yet — {rulesOnly.length} entries</h2>
-          <p className="card-note">
-            These have complete rules summaries on their day pages but no table version here yet. Several need a live
-            dealer, free-text judging or a show-scale set (Rules Race, Unknown, Hidden Word, The Well); others are
-            multi-table formats still to be built.
-          </p>
-          <div className="about-soon">
-            {rulesOnly.map((g) => (
-              <button key={g.id} className="chip about-chip" onClick={() => navigate(`/s${g.season}/day${g.day}`)}>
-                {g.title}
-              </button>
-            ))}
-          </div>
         </section>
 
         <section className="paper">

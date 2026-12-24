@@ -21,6 +21,17 @@ import { CountCubesGame } from '../solo/CountCubes';
 import { CountRectanglesGame } from '../solo/CountRectangles';
 import { SpotDifferenceGame } from '../solo/SpotDifference';
 import { LoopFenceGame } from '../solo/LoopFence';
+import { RulesRaceGame, SecretNumberGame, ZooGame, HexagonGame } from '../solo/more/s1a';
+import { LayingGrassGame, EquationHighLowGame, FourThreeGame } from '../solo/more/s1b';
+import { CrookedCopsGame, RemoveOneGame, UnknownGame, TimeAuctionGame, TheWellGame } from '../solo/more/s2a';
+import { HalloweenMonsterGame, SniperHoldemGame, TreasureIslandGame, TripleDiceGame } from '../solo/more/s2b';
+import { BalanceMancalaGame, DoubtBetGame, BigSmallGame, QuestionsTruthGame } from '../solo/more/s2c';
+import { EitherOrGame, MemoryPokerGame, LayTheGrassGame, Heavy13Game, PiecePuzzleGame } from '../solo/more/s3a';
+import { MysteryStocksGame, RussianRouletteGame, SecretCodeGame, GemBlackMarketGame } from '../solo/more/s3b';
+import { PiggyBankGame } from '../solo/more/piggy';
+import { AuctionBingoGame, SymmetryPuzzleGame, HiddenWordGame, TowerEquationsGame, FlagsGame } from '../solo/more/s3c';
+import { HitStayGame, GradationGame, PointGomokuGame, CardJanggiGame, ColorLinkGame, TrafficLightGame } from '../solo/more/s3d';
+import { wg2Adapter } from '../duel/wallGo';
 
 const SOLO: Record<string, ComponentType<SoloProps>> = {
   fragments: FragmentsGame,
@@ -34,6 +45,47 @@ const SOLO: Record<string, ComponentType<SoloProps>> = {
   'count-rectangles': CountRectanglesGame,
   'spot-difference': SpotDifferenceGame,
   'loop-fence': LoopFenceGame,
+  'rules-race': RulesRaceGame,
+  'secret-number': SecretNumberGame,
+  zoo: ZooGame,
+  hexagon: HexagonGame,
+  'laying-grass': LayingGrassGame,
+  'equation-high-low': EquationHighLowGame,
+  'four-three': FourThreeGame,
+  'crooked-cops': CrookedCopsGame,
+  'remove-one': RemoveOneGame,
+  unknown: UnknownGame,
+  'time-auction': TimeAuctionGame,
+  'the-well': TheWellGame,
+  'halloween-monster': HalloweenMonsterGame,
+  'sniper-holdem': SniperHoldemGame,
+  'treasure-island': TreasureIslandGame,
+  'triple-dice': TripleDiceGame,
+  'balance-mancala': BalanceMancalaGame,
+  'doubt-and-bet': DoubtBetGame,
+  'big-small': BigSmallGame,
+  'questions-truth': QuestionsTruthGame,
+  'either-or': EitherOrGame,
+  'memory-poker': MemoryPokerGame,
+  'lay-the-grass': LayTheGrassGame,
+  'heavy-13': Heavy13Game,
+  'piece-puzzle': PiecePuzzleGame,
+  'mystery-stock-market': MysteryStocksGame,
+  'russian-roulette': RussianRouletteGame,
+  'secret-code': SecretCodeGame,
+  'gem-black-market': GemBlackMarketGame,
+  'piggy-bank': PiggyBankGame,
+  'auction-bingo': AuctionBingoGame,
+  'symmetrical-puzzle': SymmetryPuzzleGame,
+  'hidden-word': HiddenWordGame,
+  'tower-of-equations': TowerEquationsGame,
+  flags: FlagsGame,
+  'hit-stay': HitStayGame,
+  gradation: GradationGame,
+  'point-gomoku': PointGomokuGame,
+  'card-janggi': CardJanggiGame,
+  'color-link': ColorLinkGame,
+  'equation-traffic-light': TrafficLightGame,
 };
 
 export function GamePage({
@@ -106,7 +158,7 @@ export function GamePage({
     );
   }
 
-  if (key === 'nine-mens' || key === 'wall-go' || key === 'bagh-chal') {
+  if (key === 'nine-mens' || key === 'wall-go' || key === 'wall-go-2' || key === 'bagh-chal') {
     const dIntent = intent === 'host' || intent === 'join' || intent === 'local' ? intent : null;
     return (
       <>
@@ -115,6 +167,9 @@ export function GamePage({
         )}
         {key === 'wall-go' && (
           <DuelShell adapter={wgAdapter} meta={meta} intent={dIntent} initialCode={code} onBack={back} onRules={() => setRulesOpen(true)} />
+        )}
+        {key === 'wall-go-2' && (
+          <DuelShell adapter={wg2Adapter} meta={meta} intent={dIntent} initialCode={code} onBack={back} onRules={() => setRulesOpen(true)} />
         )}
         {key === 'bagh-chal' && (
           <DuelShell adapter={bcAdapter} meta={meta} intent={dIntent} initialCode={code} onBack={back} onRules={() => setRulesOpen(true)} />

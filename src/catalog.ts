@@ -4,7 +4,8 @@
 
 export type Slot = 'Main match' | 'Prize match' | 'Prison match' | 'Hidden stage' | 'Exile match' | 'Final match' | 'Mini-game';
 
-export type PlayableKey =
+export type PlayableKey = string | 'virus' | 'puzzle';
+export type _OldPlayableKey =
   | 'virus'
   | 'puzzle'
   | 'fragments'
@@ -1430,6 +1431,16 @@ export const GAMES: GameDef[] = [
     ],
   },
 ];
+
+/* Every catalogued game with no explicit playable key gets its own id as its
+   playable key: the remaining entries are single-device editions against the
+   house or the clock. */
+for (const g of GAMES) {
+  if (!g.playable) {
+    g.playable = g.id;
+    g.modes = ['solo'];
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Lookups                                                             */
